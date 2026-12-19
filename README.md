@@ -21,6 +21,10 @@
 | [learn-code](https://github.com/xxchen-yu/learn-code) | 用 C 练习算法，从[两数之和](https://github.com/xxchen-yu/learn-code/blob/main/1.%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C.c)开始。 | C |
 | [这个主页](https://github.com/xxchen-yu/xxchen-yu) | [橘猫](https://github.com/xxchen-yu/xxchen-yu/blob/main/shelf.svg)用 SVG 画，每天用[工作流](https://github.com/xxchen-yu/xxchen-yu/actions/workflows/snake.yml)把贡献记录变成贪吃蛇。 | SVG · GitHub Actions |
 
+### Skill Matrix
+
+<img src="https://raw.githubusercontent.com/xxchen-yu/xxchen-yu/main/skills.svg" width="460" alt="Web Security · C+（自评）">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xxchen-yu/xxchen-yu/snake/dark.svg">
   <img width="100%" alt="橘色贪吃蛇沿着 GitHub 贡献图吃掉方块" src="https://raw.githubusercontent.com/xxchen-yu/xxchen-yu/snake/light.svg">

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="48" viewBox="0 0 460 48">
+  <title>Web Security · C+ (self-assessed)</title>
+  <style>
+    text { font: 600 18px system-ui, sans-serif; fill: #283e50 }
+    .bar { stroke: #bd5619 }
+    .grade { fill: #ad4711; font-size: 22px }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #edf2fa }
+      .bar { stroke: #ffac62 }
+      .grade { fill: #ffac62 }
+    }
+  </style>
+  <text x="1" y="30">Web Security</text>
+  <g stroke-width="12" stroke-dasharray="18 5">
+    <path d="M158 24h110" class="bar"/>
+    <path d="M273 24h110" stroke="#8797a8" opacity=".38"/>
+  </g>
+  <text x="408" y="31" class="grade">C+</text>
+</svg>
