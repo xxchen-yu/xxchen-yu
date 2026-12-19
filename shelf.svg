@@ -8,12 +8,29 @@
 @keyframes wag{to{transform:rotate(-24deg)}}
 @keyframes blink{95%{opacity:0}99%{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#prompt{fill:#283e50}
+#focus{fill:#42617b}
+@media(prefers-color-scheme:dark){#prompt{fill:#edf2fa}#focus{fill:#a6bed4}}
+@media(prefers-reduced-motion:no-preference){
+  #type{animation:typing 1.35s steps(15,end) both}
+  #cursor{animation:cursor 1.35s steps(15,end) both,blinkCursor .85s steps(1) 1.35s 4}
+}
+@keyframes typing{from{width:0}to{width:225px}}
+@keyframes cursor{from{transform:translateX(-225px)}to{transform:translateX(0)}}
+@keyframes blinkCursor{50%{opacity:0}}
 </style>
 <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.1" fill="#ac907a" opacity=".35"/></pattern></defs>
 <rect width="800" height="116" fill="url(#dots)"/>
+<clipPath id="line"><rect id="type" x="201" y="16" width="225" height="50"/></clipPath>
+<g font-family="Consolas,monospace" font-size="25" font-weight="bold">
+  <text x="171" y="54" fill="#df8038">$</text>
+  <text id="prompt" x="201" y="54" textLength="225" lengthAdjust="spacingAndGlyphs" clip-path="url(#line)">cat profile.txt</text>
+  <rect id="cursor" x="429" y="34" width="10" height="23" fill="#e58a42"/>
+  <text id="focus" x="172" y="89" font-size="18" font-weight="normal">CTF / Agent Testing</text>
+</g>
 <path d="M0 117H800" stroke="#7e858c" stroke-width="3"/>
 <g stroke="#444953" stroke-width="2">
-<g transform="translate(20 116) rotate(0)"><rect width="15" y="-46" height="46" fill="#f6cb79"/><path d="M0 -40h15M0 -6h15"/></g><g transform="translate(38 116) rotate(0)"><rect width="15" y="-59" height="59" fill="#7295bb"/><path d="M0 -53h15M0 -6h15"/></g><g transform="translate(56 116) rotate(0)"><rect width="15" y="-53" height="53" fill="#fdf0d5"/><path d="M0 -47h15M0 -6h15"/></g><g transform="translate(74 116) rotate(0)"><rect width="15" y="-40" height="40" fill="#d77855"/><path d="M0 -34h15M0 -6h15"/></g><g transform="translate(114 116) rotate(-20)"><rect width="15" y="-60" height="60" fill="#9bb8a1"/><path d="M0 -54h15M0 -6h15"/></g><g transform="translate(690 104)"><rect width="78" height="12" fill="#ffeed3"/><path d="M7 1v10M70 1v10" stroke="#da8357" stroke-width="9"/></g><g transform="translate(700 92)"><rect width="78" height="12" fill="#ffeed3"/><path d="M7 1v10M70 1v10" stroke="#779fc8" stroke-width="9"/></g></g><g transform="translate(320 23) scale(3)" shape-rendering="crispEdges">
+<g transform="translate(20 116) rotate(0)"><rect width="15" y="-46" height="46" fill="#f6cb79"/><path d="M0 -40h15M0 -6h15"/></g><g transform="translate(38 116) rotate(0)"><rect width="15" y="-59" height="59" fill="#7295bb"/><path d="M0 -53h15M0 -6h15"/></g><g transform="translate(56 116) rotate(0)"><rect width="15" y="-53" height="53" fill="#fdf0d5"/><path d="M0 -47h15M0 -6h15"/></g><g transform="translate(74 116) rotate(0)"><rect width="15" y="-40" height="40" fill="#d77855"/><path d="M0 -34h15M0 -6h15"/></g><g transform="translate(114 116) rotate(-20)"><rect width="15" y="-60" height="60" fill="#9bb8a1"/><path d="M0 -54h15M0 -6h15"/></g><g transform="translate(690 104)"><rect width="78" height="12" fill="#ffeed3"/><path d="M7 1v10M70 1v10" stroke="#da8357" stroke-width="9"/></g><g transform="translate(700 92)"><rect width="78" height="12" fill="#ffeed3"/><path d="M7 1v10M70 1v10" stroke="#779fc8" stroke-width="9"/></g></g><g transform="translate(482 23) scale(3)" shape-rendering="crispEdges">
 <ellipse cx="28" cy="31" rx="24" ry="2" fill="#222936"/>
 <g fill="#f9a350"><path id="tail" d="M15 28H7V26H4V23H2V15H4V13H7V18H6V22H9V24H15Z"/>
 <path d="M10 29V21H12V18H15V16H29V28H31V31H11Z"/>
