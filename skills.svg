@@ -1,19 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="48" viewBox="0 0 460 48">
-  <title>Web Security · C+ (self-assessed)</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="642" height="267" viewBox="0 0 642 267" role="img" aria-labelledby="title desc">
+  <title id="title">Web Security · Self-Assessment</title>
+  <desc id="desc">Web Security self-rating C+. Next rank B-.</desc>
   <style>
-    text { font: 600 18px system-ui, sans-serif; fill: #283e50 }
-    .bar { stroke: #bd5619 }
-    .grade { fill: #ad4711; font-size: 22px }
-    @media (prefers-color-scheme: dark) {
-      text { fill: #edf2fa }
-      .bar { stroke: #ffac62 }
-      .grade { fill: #ffac62 }
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #99d1ce; font-size: 18px; font-weight: 700 }
+    .heading { font-size: 24px; font-weight: 600; fill: #2aa889 }
+    .rank { font-size: 32px; font-weight: 800 }
+    @media (prefers-reduced-motion: no-preference) {
+      .progress { animation: fill-ring 1s ease-out both }
     }
+    @keyframes fill-ring { from { stroke-dashoffset: 169.65 } to { stroke-dashoffset: 0 } }
   </style>
-  <text x="1" y="30">Web Security</text>
-  <g stroke-width="12" stroke-dasharray="18 5">
-    <path d="M158 24h110" class="bar"/>
-    <path d="M273 24h110" stroke="#8797a8" opacity=".38"/>
+  <rect x=".75" y=".75" width="640.5" height="265.5" rx="6" fill="#0c1014" stroke="#dedede" stroke-width="1.5"/>
+  <text x="34" y="48" class="heading">Web Security Stats</text>
+  <g transform="translate(34 74)" fill="none" stroke="#599cab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 2l3 6 7 1-5 5 1 7-6-3.4L5 21l1-7-5-5 7-1z"/>
+    <g transform="translate(0 34)">
+      <path d="M2 9a10 10 0 1 1 0 6M1 4v6h6M11 6v6l4 2"/>
+    </g>
+    <g transform="translate(0 68)">
+      <circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>
+      <path d="M5 7v10M18 17V9q0-4-4-4h-3m3-3-3 3 3 3"/>
+    </g>
+    <g transform="translate(0 103)">
+      <circle cx="11" cy="12" r="10"/><path d="M11 7v6m0 4v.1"/>
+    </g>
+    <path transform="translate(0 137)" d="M7 20H5a2 2 0 0 1-2-2V5q0-2 2-2h14v17h-3M3 18q0-2 2-2h14M9 16v6l2-2 2 2v-6"/>
   </g>
-  <text x="408" y="31" class="grade">C+</text>
+  <g transform="translate(69 0)">
+    <text y="93">Focus:</text>
+    <text y="128">CTF Track:</text>
+    <text y="162">Assessment:</text>
+    <text y="196">Current Rank:</text>
+    <text y="230">Next Rank:</text>
+  </g>
+  <g transform="translate(274 0)">
+    <text y="93">Web Security</text>
+    <text y="128">Web</text>
+    <text y="162">Self-rated</text>
+    <text y="196">C+</text>
+    <text y="230">B-</text>
+  </g>
+  <g transform="translate(523 152)">
+    <g fill="none" stroke="#2aa889" stroke-width="8.1">
+      <circle r="54" opacity=".2"/>
+      <circle r="54" class="progress" transform="rotate(-90)" stroke-linecap="round" stroke-dasharray="169.65 339.3" opacity=".8"/>
+    </g>
+    <text class="rank" text-anchor="middle" y="12">C+</text>
+  </g>
 </svg>
