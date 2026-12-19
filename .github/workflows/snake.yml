@@ -1,0 +1,80 @@
+name: Contribution snake
+on:
+  schedule:
+    - cron: "42 16 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/snake.yml]
+permissions:
+  contents: read
+concurrency: contribution-snake
+jobs:
+  animate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            light.svg?palette=github-light&color_snake=#df7025
+            dark.svg?palette=github-dark&color_snake=#ffac62
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contribution-images
+          path: |
+            light.svg
+            dark.svg
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: animate
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepare image branch
+        run: |
+          if git show-ref --quiet --verify refs/remotes/origin/snake; then
+            git switch --track origin/snake
+          else
+            git switch --orphan snake
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: contribution-images
+          path: incoming
+      - name: Validate static SVG files
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          for name in ('light.svg', 'dark.svg'):
+              src = pathlib.Path('incoming', name)
+              data = src.read_bytes()
+              if len(data) > 3000000 or b'<!ENTITY' in data.upper():
+                  raise ValueError(name)
+              root = ET.fromstring(data)
+              if root.tag != '{http://www.w3.org/2000/svg}svg':
+                  raise ValueError(name)
+              for tag in root.iter():
+                  if tag.tag.split('}')[-1].lower() in ('script', 'foreignobject', 'image', 'iframe', 'a'):
+                      raise ValueError(tag.tag)
+                  if any(k.lower().startswith('on') or k.endswith('href') for k in tag.attrib):
+                      raise ValueError(name)
+              pathlib.Path(name).write_bytes(data)
+          PY
+      - name: Publish animations
+        run: |
+          grep -q '@keyframes' light.svg
+          grep -q '@keyframes' dark.svg
+          git add light.svg dark.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新贡献动画"
+          git push origin HEAD:snake
