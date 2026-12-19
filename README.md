@@ -38,4 +38,9 @@ AI 说工单建好了，系统里真有这张单吗？
 </tr>
 </table>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xxchen-yu/xxchen-yu/snake/dark.svg">
+  <img width="100%" alt="橘色贪吃蛇沿着 GitHub 贡献图吃掉方块" src="https://raw.githubusercontent.com/xxchen-yu/xxchen-yu/snake/light.svg">
+</picture>
+
 [博客](https://blog.xxchenchen.top/) · [RSS](https://blog.xxchenchen.top/index.xml)
